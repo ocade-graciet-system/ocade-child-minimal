@@ -54,7 +54,8 @@ function enqueue_child_theme_scripts()
     get_stylesheet_directory_uri() . '/scripts/mega-menu.js', // Chemin vers le script
     array('jquery'), // Dépendances, si tu utilises jQuery par exemple
     null, // Version du script (null pour la version actuelle)
-    true // Charger dans le footer (true) ou dans le head (false)
+    // En pied de page et différé. Retour arrière dans wp-config.php : define('OCADE_CHILD_SANS_DEFER', true);
+    defined('OCADE_CHILD_SANS_DEFER') && OCADE_CHILD_SANS_DEFER ? true : ['in_footer' => true, 'strategy' => 'defer']
   );
 }
 add_action('wp_enqueue_scripts', __NAMESPACE__ . '\enqueue_child_theme_scripts');
