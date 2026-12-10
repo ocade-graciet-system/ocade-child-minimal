@@ -9,7 +9,7 @@ const { readdir } = require("fs/promises");
 const autoIcons = async (noAutoIcons) => {
   //~ get default style
   let css = `/* automatically generated. do not edit */
-@import './config.scss';
+@use "./config" as *;
 
 .icon {
   @include icon-base();

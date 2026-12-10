@@ -1,4 +1,4 @@
-@import "./../config.scss";
+@use "../config" as *;
 
 header {
   /** 🧙‍♂️ --hauteur-au-dessus-navigation-principale est fournit en javascript pas header.php */

@@ -5,11 +5,10 @@
 @use "sass:color";
 
 .editor-styles-wrapper {
-  @import "./config.scss";
+  @import "./base.scss";
   @import "./external_links.scss";
   @import "./goToTop.scss";
   @import "./layout.scss";
-  @import "./mixins.scss";
   @import "./normalize.scss";
   @import "./typographie.scss";
   @import "./templates/mega-menu.scss";

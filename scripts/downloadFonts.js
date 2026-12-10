@@ -117,6 +117,21 @@ const mergeSources = (jsons) => {
   return jsons[1];
 }
 
+/**
+ * Police variable : Google renvoie le même fichier pour chaque graisse.
+ * On n'en garde qu'un seul @font-face, avec une plage de graisses (ex. « 300 900 »).
+ */
+const mergeVariableWeights = (fontfaces) => {
+  const merged = [];
+  fontfaces.forEach(fontface => {
+    const twin = merged.find(f => (f.src.join() === fontface.src.join()) && (f["font-style"] === fontface["font-style"]));
+    if (!twin) return merged.push(fontface);
+    const weights = [...twin["font-weight"].split(" "), fontface["font-weight"]].map(Number);
+    twin["font-weight"] = Math.min(...weights) + " " + Math.max(...weights);
+  });
+  return merged;
+}
+
 const downloadFonts = async (fonts, fileFontCss) => {
   const url = "https://fonts.googleapis.com/css2?"+fonts.map(e => getUrlParam(e)).join("&")+"&display=swap";
   console.log("  GFonts API URL:\n"+url);
@@ -132,6 +147,7 @@ const downloadFonts = async (fonts, fileFontCss) => {
     result = CSStoJSON(result);
     mergeSources([result, fontsJson]);
   }
+  fontsJson = mergeVariableWeights(fontsJson);
 
   const JsonForCSS = JSON.parse(JSON.stringify(fontsJson));
   for (const fontfaceIndex in fontsJson) {
@@ -143,7 +159,7 @@ const downloadFonts = async (fonts, fileFontCss) => {
         ? url.split(/[=&]/g)[1]+".svg"
         : url.split("/").reverse()[0];
         const familyName = fontface['font-family'].replace(/'/g, "").replace(/"/g, "").replace(/\s/g, "_").trim();
-      filename = fontface["font-weight"] + "_" + familyName + "_" + filename;
+      filename = fontface["font-weight"].split(" ")[0] + "_" + familyName + "_" + filename;
       if (!fs.existsSync(fontsPath+"/"+filename)) {
         if (await getFont(url, fontsPath+"/"+filename, "")) console.info(`✅ ${url}`)
         else console.error(`❌ ${url}`);

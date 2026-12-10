@@ -1,4 +1,4 @@
-@import "./config.scss";
+@use "./config" as *;
 
 /* Définit la taille maximale du contenu du site */
 .container-body {
