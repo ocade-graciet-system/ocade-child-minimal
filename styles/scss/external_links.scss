@@ -1,5 +1,4 @@
-@import "./config.scss";
-@import "./load.scss";
+@use "./config" as *;
 
 // Définition de la mixin
 @mixin linkStyle {

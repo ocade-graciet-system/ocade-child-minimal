@@ -1,50 +1,4 @@
 @charset "UTF-8";
-/* CLEMUX DESIGN SYSTEM */
-/* TYPOGRAPHY
-Utilisation de la mixin :
-exemple d'utilisation simple :
-  @include typo("title-xxl");
-avec un breakpoint : (les règles associées à title-xxl-sm sont déclarées pour une taille d'écran > $bp-sm)
-  @include typo("title-xxl-sm", "sm");
-avec un override simple : (la propriété déclarée en override est omise)
-  @include typo("title-xxl", 0, "font-family");
-avec un override composé (toutes les propriétés listées sont omises) :
-  @include typo("title-xxl", 0, "font-family" "font-size"); // les propriétés à omettre sont séparées par une espace
-*/
-/** Générer des classes border-primary-200 ou encore border-ternary-500 */
-/** Génère des classes border-radius */
-/** 🚀 Les variables scss générales seront accessible dans le site via le :root permettant à ocade-blocks de pouvoir appliquer des designs et des logiques modifié dans le theme enfants (exemple les espacements) */
-:root {
-  --fond-du-site: #fff;
-  --espacement-1: .5rem; /** 8px */
-  --espacement-2: 1rem; /** 16px */
-  --espacement-3: 1.5rem; /** 24px */
-  --espacement-4: 2rem; /** 32px */
-  --espacement-5: 2.5rem; /** 40px */
-  --espacement-6: 3rem; /** 48px */
-  --espacement-7: 3.5rem; /** 56px */
-  --espacement-8: 4rem; /** 64px */
-  --espacement-9: 4.5rem; /** 72px */
-  --espacement-10: 5rem; /** 80px */
-  --aligncontent: 1280px;
-  --alignwide: 1440px;
-  --alignfull: 100vw;
-  --bp-xs: 450px;
-  --bp-sm: 576px;
-  --bp-md: 768px;
-  --bp-lg: 992px;
-  --bp-xl: 1280px;
-  --bp-xxl: 1440px;
-}
-
-* {
-  box-sizing: border-box;
-}
-
-html, body {
-  background-color: var(--fond-du-site);
-}
-
 /*
  * TYPO
  */
@@ -60,6 +14,20 @@ html, body {
 /** Secondary */
 /** Tertiary */
 /** Supports */
+/* CLEMUX DESIGN SYSTEM */
+/* TYPOGRAPHY
+Utilisation de la mixin :
+exemple d'utilisation simple :
+  @include typo("title-xxl");
+avec un breakpoint : (les règles associées à title-xxl-sm sont déclarées pour une taille d'écran > $bp-sm)
+  @include typo("title-xxl-sm", "sm");
+avec un override simple : (la propriété déclarée en override est omise)
+  @include typo("title-xxl", 0, "font-family");
+avec un override composé (toutes les propriétés listées sont omises) :
+  @include typo("title-xxl", 0, "font-family" "font-size"); // les propriétés à omettre sont séparées par une espace
+*/
+/** Générer des classes border-primary-200 ou encore border-ternary-500 */
+/** Génère des classes border-radius */
 /** Design présent sur une page de catégorie. Cette classe est ajouter par le fichier category.php du theme ocade-minimal */
 .template-category h1 {
   margin-bottom: 5rem;

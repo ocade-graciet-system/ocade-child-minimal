@@ -1,31 +1,26 @@
 /** 🚀 Si le design de votre block n'est pas présent dans le back-office, il faut l'ajouter dans le thème enfant, functions.php */
 @charset "UTF-8";
 
-@use "sass:map";
-@use "sass:color";
-
-@import "./config.scss";
-@import "./external_links.scss";
-@import "./goToTop.scss";
-@import "./layout.scss";
-@import "./mixins.scss";
-@import "./normalize.scss"; 
-@import "./typographie.scss"; 
-@import "./templates/mega-menu.scss"; 
+@use "./base";
+@use "./external_links";
+@use "./goToTop";
+@use "./layout";
+@use "./normalize"; 
+@use "./typographie"; 
+@use "./templates/mega-menu"; 
 
 /** Blocks Ocade */
 
 /** Blocks Kadence */
 
 /** Blocks Wordpress */
-@import "./blocks/wordpress/group/style.scss";
+@use "./blocks/wordpress/group/style" as group;
 
-/** Automatic Génération By Script */
-@import "./icons.scss";
+// Les icônes (icons.scss) ont leur propre feuille, icons.min.css, chargée par functions.php.
 
 /** Templates Wordpress (Page catégories, Pages des articles ....) */
-@import "./templates/breadcrumb.scss"; /** Breadcrumb Ocade Minimal */
-@import "./templates/category.scss"; /** Page catégorie Ocade Minimal */
-@import "./templates/header.scss"; /** Header Ocade Minimal */
+@use "./templates/breadcrumb"; /** Breadcrumb Ocade Minimal */
+@use "./templates/category"; /** Page catégorie Ocade Minimal */
+@use "./templates/header"; /** Header Ocade Minimal */
 
-@import "./guirlande.scss";
+@use "./guirlande";

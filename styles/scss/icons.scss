@@ -1,5 +1,5 @@
 /* automatically generated. do not edit */
-@import './config.scss';
+@use "./config" as *;
 
 .icon {
   @include icon-base();

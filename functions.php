@@ -2,18 +2,30 @@
 
 namespace OcadeChild;
 
+/** Polices préchargées : le texte (Roboto) et les titres (Roboto Slab). À adapter si le site change de police. */
+const POLICES_PRECHARGEES = [
+  '400_Roboto_KFOmCnqEu92Fr1Mu4mxK.woff2',
+  '700_Roboto_Slab_BngMUXZYTXPIvIBgJJSb6ufN5qU.woff2',
+];
+
+/** Domaines externes auxquels se connecter à l'avance (ex. 'https://stats-agence.graciet-co.fr' pour Matomo, seulement si le site l'utilise). */
+const PRECONNEXIONS = [];
+
+require_once get_stylesheet_directory() . '/includes/functions/Performance.php';
+
 /** Charge les styles dans le front du site. */
 function enqueue_front_styles()
 {
   $stylesheet_dir = get_stylesheet_directory();
-  $stylesheet_uri = get_stylesheet_directory_uri();
 
-  if (file_exists($stylesheet_dir . '/styles/css/main.min.css')) {
-    wp_enqueue_style('front-style-main', $stylesheet_uri . '/styles/css/main.min.css');
+  // Retour arrière : OCADE_CHILD_CSS_LEGACY recharge l'ancienne feuille unique (voir includes/functions/Performance.php).
+  $feuille = css_legacy() ? '/styles/legacy/main.min.css' : '/styles/css/main.min.css';
+  if (file_exists($stylesheet_dir . $feuille)) {
+    wp_enqueue_style('front-style-main', url_versionnee($feuille), [], null);
+    enqueue_icones();
   }
   if (file_exists($stylesheet_dir . '/fonts/fonts.css')) {
-    wp_enqueue_style('front-fonts', $stylesheet_uri . '/fonts/fonts.css');
-    /** Pas minifié */
+    wp_enqueue_style('front-fonts', url_versionnee('/fonts/fonts.css'), [], null); /** Pas minifié */
   }
 }
 add_action('wp_enqueue_scripts', 'OcadeChild\enqueue_front_styles');
@@ -22,14 +34,13 @@ add_action('wp_enqueue_scripts', 'OcadeChild\enqueue_front_styles');
 function enqueue_editor_styles()
 {
   $stylesheet_dir = get_stylesheet_directory();
-  $stylesheet_uri = get_stylesheet_directory_uri();
 
   if (file_exists($stylesheet_dir . '/styles/css/main-editor.min.css')) {
     /** main-editor.min.css est un  */
-    wp_enqueue_style('editor-style-main', $stylesheet_uri . '/styles/css/main-editor.min.css');
+    wp_enqueue_style('editor-style-main', url_versionnee('/styles/css/main-editor.min.css'), [], null);
   }
   if (file_exists($stylesheet_dir . '/fonts/fonts.css')) {
-    wp_enqueue_style('editor-fonts', $stylesheet_uri . '/fonts/fonts.css');
+    wp_enqueue_style('editor-fonts', url_versionnee('/fonts/fonts.css'), [], null);
     /** Pas minifié */
   }
 }

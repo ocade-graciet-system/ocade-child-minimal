@@ -1,4 +1,4 @@
-@import "./config.scss";
+@use "./config" as *;
 
 // Ajoutez la déclaration d'animation avec les keyframes ici
 @keyframes chevron-bounce {
